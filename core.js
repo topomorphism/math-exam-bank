@@ -50,7 +50,7 @@ function tex(s){const f=document.createDocumentFragment();
 // 附圖有三種：直接存在題目裡（svg、src、asset），或放在「圖包」裡（p：圖包位置、k：圖的代號、w、h：尺寸），用到時才載入
 const PK=new Map();let pkOn=0;const pkQ=[];
 const pkNext=()=>{while(pkOn<4&&pkQ.length){pkOn++;pkQ.shift()().finally(()=>{pkOn--;pkNext()})}};
-async function pkGet(p){if(typeof db==='undefined'||!db){const r=await fetch(p+'.json?v='+(window.QV||''));if(!r.ok)throw 0;return(await r.json()).m}
+async function pkGet(p){if(typeof db==='undefined'||!db){return(await getJ(p+'.json?v='+(window.QV||''))).m}
  for(let i=0;;i++)try{const s=await db.doc(p).get();if(!s.exists)throw{code:'none'};return s.data().m}catch(e){if(i>3||!['resource_exhausted','unavailable'].includes(e?.code))throw e;await new Promise(r=>setTimeout(r,500*2**i+Math.random()*300))}}
 function pack(p){let x=PK.get(p);if(!x){x={m:null};x.t=new Promise((ok,no)=>{pkQ.push(()=>pkGet(p).then(m=>{x.m=m;ok(m)},e=>{PK.delete(p);no(e)}))});PK.set(p,x);pkNext()}return x}
 // 題目附圖先在背景整批載入，出題時不用等
