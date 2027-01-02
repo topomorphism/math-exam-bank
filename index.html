@@ -1,7 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><title>高中數學大考題庫</title>
 <meta name="description" content="高中數學大考題庫：學測、分科與模擬考題目練習，附答案與詳解">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#2c4a73">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232c4a73'/%3E%3Crect x='9' y='5' width='17' height='22' rx='2' fill='%23fffdf8'/%3E%3Cpath d='M13 5v22' stroke='%23e0a396' stroke-width='1.5'/%3E%3Cpath d='M16 12h7M16 17h7M16 22h4' stroke='%232c4a73' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M5.500 10h6M5.500 16h6M5.500 22h6' stroke='%23dfe6f0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* 外觀（深色、淺色、自動）：畫面出現之前就決定，重新整理時才不會閃一下白底。其餘在 ui.js、ui.css */
+(()=>{const K='qbank.look',R=document.documentElement,M=matchMedia('(prefers-color-scheme:dark)'),read=()=>{try{const v=localStorage.getItem(K);return v==='dark'||v==='light'?v:'auto'}catch{return'auto'}};
+ const L=window.LOOK={mode:read(),print:false,get dark(){return!L.print&&(L.mode==='dark'||L.mode==='auto'&&M.matches)},
+  apply(){R.dataset.theme=L.dark?'dark':'light';dispatchEvent(new Event('look'))},
+  set(m){L.mode=m;try{m==='auto'?localStorage.removeItem(K):localStorage.setItem(K,m)}catch{}L.apply()}};
+ M.addEventListener('change',L.apply);addEventListener('storage',e=>{if(e.key===K||e.key===null){L.mode=read();L.apply()}});R.classList.add('ui');L.apply()})();
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
@@ -132,19 +142,28 @@ body:not(.drs) .dr{display:none}
 .sk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}.read .sk{border:0;padding:12px 0 2px;margin:0}.sk h3{font-size:17px;margin-bottom:8px}.skb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.skb button{border:1.5px solid var(--line);background:var(--soft);border-radius:10px;min-height:46px;padding:4px;font-weight:700}.skb button:last-child{grid-column:1/-1}.skb button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .skp{margin-top:10px;background:var(--blue2);border-radius:12px;padding:12px 14px;display:grid;gap:8px;justify-items:start;font:500 16px/1.75 "Noto Serif TC","Songti TC",serif;overflow-wrap:anywhere}.skp>*{max-width:100%}.skp .katex{font-size:1.06em}.skp .cap{font:15px/1.6 "Noto Sans TC",sans-serif}.skp .btn{font-family:"Noto Sans TC",sans-serif}.skp ol,.skp ul{margin:0;padding-left:1.5em}.skp li{padding:2px 0}.skp>div:not(.tr){display:grid;gap:8px;width:100%}.skp .tr,.skp .ln{width:100%;background:var(--card);border:1.5px solid transparent;border-radius:10px;padding:8px 12px}.skp .tr>span{display:block;color:var(--sub)}.skp .tr>b{display:block;color:var(--blue)}.skp .ln{text-align:left;min-height:46px}.skp .ln[aria-pressed=true]{border-color:var(--no);background:var(--nob)}.skp .ask{font-weight:700}.skp .ky{background:#fbefcf;border-radius:10px;padding:8px 12px;font-weight:700}.skp .tg{display:flex;flex-wrap:wrap;gap:6px}.skp .tg span{background:var(--card);border-radius:8px;padding:3px 12px}
 @media(min-width:700px){.skb{grid-template-columns:repeat(5,minmax(0,1fr))}.skb button:last-child{grid-column:auto}}
-</style></head>
+</style>
+<link rel="stylesheet" href="ui.css?v=1" onerror="document.documentElement.classList.remove('ui')"></head>
 <body data-mode="student">
-<header class="top"><div class="wrap"><h1>高中數學大考題庫</h1><nav id="nav" aria-label="主選單"></nav></div></header>
-<main class="wrap" id="main"><p class="sub">題庫載入中…</p></main>
+<header class="top"><div class="wrap"><h1>高中數學大考題庫</h1><nav id="nav" aria-label="主選單"></nav>
+<fieldset class="look" id="look"><legend class="vh">外觀</legend>
+<label title="深色"><input type="radio" name="look" value="dark" aria-label="深色"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>深色</span></label>
+<label title="淺色"><input type="radio" name="look" value="light" aria-label="淺色"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M6.300 17.700l-1.400 1.400M19.100 4.900l-1.400 1.400"/></svg><span>淺色</span></label>
+<label title="自動（跟著裝置設定）"><input type="radio" name="look" value="auto" aria-label="自動，跟著裝置設定"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>自動</span></label>
+</fieldset></div></header>
+<main class="wrap" id="main"><div class="load" role="status"><p class="sub">題庫載入中…</p><i></i><i></i><i></i></div></main>
 <div id="toast" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
-<script src="tags.js"></script>
-<script src="core.js"></script>
-<script src="present.js"></script>
-<script src="student.js"></script>
-<script src="learn.js"></script>
-<script src="stuck.js"></script>
-<script src="plan.js"></script>
-<script src="app.js"></script>
-<script>boot()</script>
+<!-- 改了任何一個 .js 或 ui.css，就把 v 的數字加一：瀏覽器會把舊檔留 10 分鐘，網址不變的話學生會拿到新舊混用的網站 -->
+<script src="tags.js?v=1"></script>
+<script src="core.js?v=1"></script>
+<script src="present.js?v=1"></script>
+<script src="student.js?v=1"></script>
+<script src="learn.js?v=1"></script>
+<script src="stuck.js?v=1"></script>
+<script src="plan.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="ui.js?v=1"></script>
+<!-- ui.css 或 ui.js 沒載入、出錯時，退回原本的樣子，題庫照常能用 -->
+<script>if(!window.uiReady){document.documentElement.classList.remove('ui');document.documentElement.style.colorScheme='light';document.getElementById('look').remove()}boot()</script>
 </body></html>

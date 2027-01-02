@@ -1,0 +1,275 @@
+/* 版面與外觀的加強層：疊在 index.html 原本的樣式上，不改它們。html.ui 由 index.html 開頭的程式加上。
+   1 顏色　2 共用　3 外殼：頁首與主選單　4 選題首頁　5 考卷　6 答案卡　7 一題一題　8 其他分頁　9 投影　10 列印
+   寬度分三段：手機 <700、平板 700–1059、寬螢幕 ≥1060（考卷旁邊放得下答案卡） */
+
+/* ═══ 1 顏色 ═══
+   淺色全部沿用原本的配色：主色、題型色都從原本的變數來，原本換了主色，這裡會跟著換。
+   深色寫在 body 上，才讀得到 html 上原本的主色（--b0），用它調出深色版；不支援 color-mix 的瀏覽器用前面寫好的顏色 */
+:root{--b0:var(--blue);--fill:var(--blue);--okf:#0f7a55;--nof:#b8391f;--cover:var(--blue);--oncover:#fdf9ee;--oncover2:rgb(253 249 238/.82);--amber:#ffb000;--halo:#2b2a26;--cream:#fbefcf;--track:#ece2cb;--lift:0 14px 44px -10px rgb(60 48 20/.35);
+ --rail:0px;--navh:0px;--gut:12px}
+.t-single,.t-multi,.t-fill,.t-essay{--tf:var(--tc)}
+.ui[data-theme=light]{color-scheme:light}.ui[data-theme=dark]{color-scheme:dark}
+.ui[data-theme=dark] body{
+ --bg:#191815;--card:#24221d;--ink:#ece6d9;--sub:#b5ab97;--line:#3e3a31;--soft:#2e2b24;--tab:#211f1a;--mar:#8a5245;--lead:#ece6d9;
+ --blue:#a8bfe2;--blue2:#28334a;--fill:#41659c;--cover:#1c2b43;--okf:#1f7d59;--nof:#b5432c;
+ --ok:#84d6ae;--okb:#1c3a2d;--no:#ff9f8a;--nob:#45271f;--warn:#eec07a;--warnb:#3a2f19;
+ --tb:#22303f;--tc:#9fc3ea;--tl:#40566e;--tf:#3a6ea8;
+ --halo:#191815;--cream:#3a311c;--track:#38342b;--lift:0 16px 48px rgb(0 0 0/.6)}
+@supports (color:color-mix(in oklab,red,blue)){.ui[data-theme=dark] body{--blue:color-mix(in oklab,var(--b0) 42%,#fff);--blue2:color-mix(in oklab,var(--b0) 48%,#201e1a);--fill:color-mix(in oklab,var(--b0) 80%,#fff);--cover:color-mix(in oklab,var(--b0) 52%,#0d0e10)}}
+@supports (color:oklch(from red l c h)){.ui[data-theme=dark] body{--blue:oklch(from var(--b0) .8 .075 h);--blue2:oklch(from var(--b0) .32 .05 h);--fill:oklch(from var(--b0) .5 max(c,.11) h);--cover:oklch(from var(--b0) .28 .055 h)}}
+.ui[data-theme=dark] :is(#main,.bsheet) .t-single{--tb:#22303f;--tc:#9fc3ea;--tl:#40566e;--tf:#3a6ea8}
+.ui[data-theme=dark] :is(#main,.bsheet) .t-multi{--tb:#2f2840;--tc:#cbb5f2;--tl:#5a4c78;--tf:#7a58b8}
+.ui[data-theme=dark] :is(#main,.bsheet) .t-fill{--tb:#3a2d19;--tc:#efbd80;--tl:#6d552f;--tf:#96601f}
+.ui[data-theme=dark] :is(#main,.bsheet) .t-essay{--tb:#3f2630;--tc:#f5a9bf;--tl:#734251;--tf:#a8446a}
+/* 塗滿主色、題型色的地方：深色時當底色的主色和當文字的主色不是同一個 */
+.ui #main :is(.btn.pri,.chip[aria-pressed=true],.done,.ktabs.cur button[aria-pressed=true],.pc[aria-pressed=true],.ph.cn[aria-pressed=true],.pys button[aria-pressed=true],.wayrow>.chip[aria-pressed=true],.skb button[aria-pressed=true]){background:var(--fill);border-color:var(--fill);color:#fff}
+.ui #main :is(.lvb .on,.bar i b){background:var(--fill)}.ui #main .bar.low i b{background:var(--nof)}.ui #main .dn .lvb .on{background:var(--okf)}
+.ui #main :is(.bub.on,.head .no,.favb[aria-pressed=true]){background:var(--tf);border-color:var(--tf);color:#fff}.ui #main .bub.ok{background:var(--okf);border-color:var(--okf);color:#fff}
+.ui #main .chip[aria-pressed=true] small{opacity:1}
+/* 原本寫死的淺色 */
+.ui[data-theme=dark] #main .grp{background:#332d1f}
+.ui[data-theme=dark] #main :is(.hint,.skp .ky){background:var(--cream)}
+.ui[data-theme=dark] #main :is(.lvb i:not(.on,.cur,.na),.bar i){background:var(--track)}.ui[data-theme=dark] #main .lvb .cur{background:var(--blue);opacity:.62}.ui[data-theme=dark] #main .lvs .dn{border-color:#2f6b52}
+.ui[data-theme=dark] #main :is(.pjb,.chip.pjb){background:#463618;border-color:#8a6a2c;color:#ffd592}
+.ui[data-theme=dark] #main .btn.bad{border-color:#8f4a3e}.ui[data-theme=dark] #main .pn{color:#6b6454}
+.ui[data-theme=dark] body>#toast .toast{color:#211f1a}.ui[data-theme=dark] body>#toast .toast button{background:var(--fill);color:#fff}
+/* 附圖是白底黑線：深色時反相，再把色相轉回來，紅線還是紅的 */
+.ui[data-theme=dark] #main .fig{filter:invert(1) hue-rotate(180deg) brightness(.92);mix-blend-mode:screen}
+.ui[data-theme=dark] #main .katex [style*=royalblue]{color:#9db8ff!important}.ui[data-theme=dark] #main .katex [style*=darkgreen]{color:var(--ok)!important}
+/* 統計圖的顏色寫在 SVG 上，換成跟著外觀走 */
+.ui .pl-scroll svg line{stroke:var(--line)}.ui .pl-scroll svg line:is([stroke-width],[stroke-dasharray]){stroke:var(--blue)}.ui .pl-scroll svg circle{fill:var(--blue);stroke:var(--bg)}.ui .pl-scroll svg text{fill:var(--sub)}
+.ui .pl-bar svg rect:first-child{fill:var(--track)}.ui .pl-bar svg rect:last-child{fill:var(--fill)}
+
+/* ═══ 2 共用 ═══ */
+.i{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.flip *{transition:none!important}
+.ui body{-webkit-tap-highlight-color:transparent}
+.ui :is(button,summary,a,label){touch-action:manipulation}
+/* 琥珀色外框在米色紙上太淡，貼著按鈕再加一圈深色 */
+.ui :is(#main,.top,.bsheet,body>#toast) :focus-visible:not([tabindex="-1"]){outline:3px solid var(--amber);outline-offset:2px;box-shadow:0 0 0 2px var(--halo)}
+.ui :is(#nav a,#main .list .item):focus-visible{outline-offset:-3px;box-shadow:none}
+.ui [tabindex="-1"]:focus{outline:none}
+.ui #main :is(.btn,.chip,.pc,.item,.opt,.lvs button,.skb button,.peek button){transition:background-color .15s,border-color .15s,color .15s}
+.ui #main :is(.btn,.chip,.pc,.lvs button,.skb button,.peek button,.done):active{filter:brightness(.94)}
+.more{justify-content:space-between;gap:10px 16px}.more>span:first-child{flex:1 1 240px}.more>.two{display:flex;gap:8px}
+.ui body>#toast .toast{z-index:45;box-shadow:var(--lift);bottom:calc(var(--navh) + 20px)}.ui body>#toast .toast button{min-height:44px}
+.ui:is([data-view=list],[data-view=run]) body>#toast .toast{bottom:calc(var(--navh) + 84px)}
+/* 載入中 */
+.load{display:grid;gap:14px;max-width:800px}.load i{height:96px;border-radius:12px;background:var(--soft);animation:load 1.4s ease-in-out infinite alternate}.load i:nth-of-type(2){animation-delay:.2s}.load i:nth-of-type(3){animation-delay:.4s}
+@keyframes load{to{opacity:.45}}
+
+.ui #main .clr{border:0;background:none;color:var(--blue);font-weight:700;min-height:40px;padding:0 8px;border-radius:8px}.ui #main .clr:hover{background:var(--soft)}
+
+/* ═══ 3 外殼：頁首與主選單 ═══
+   主選單是筆記本的索引標籤：現在這一頁的標籤和紙張連在一起 */
+.ui.hasnav #main>.col>.tabs{display:none}
+.ui .top{background:var(--cover);border:0}.ui .top h1{color:var(--oncover);margin:0;letter-spacing:.02em}
+.ui #nav a{display:flex;align-items:center;color:inherit;text-decoration:none;font-weight:500}
+.look{border:0;margin:0;padding:2px;display:flex;gap:2px;border-radius:11px;background:rgb(0 0 0/.2)}
+.look label{position:relative;display:grid;place-items:center;width:44px;height:40px;border-radius:9px;color:var(--oncover2);cursor:pointer}
+.look input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.look .on{background:var(--oncover);color:var(--cover)}.look label:has(:focus-visible){outline:3px solid var(--amber);outline-offset:2px}@supports not selector(:has(a)){.look input:focus-visible~.i{outline:3px solid var(--amber);outline-offset:6px}}
+.look .i{width:20px;height:20px}.look span{display:none}
+.ui main{max-width:none;margin:0;min-height:0}
+.ui.ui #main>.col,.ui.ui #main .runner{max-width:none;margin:0}
+@media(max-width:699px){
+ .ui{--navh:calc(60px + env(safe-area-inset-bottom))}
+ .ui .top .wrap{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 8px 6px 16px;padding-top:calc(6px + env(safe-area-inset-top))}
+ .ui .top h1{font-size:19px;line-height:1.2}
+ .ui #nav{position:fixed;z-index:30;inset:auto 0 0;width:auto;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--tab);border-top:1px solid var(--line);color:var(--sub);padding:0 max(6px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px,env(safe-area-inset-left))}
+ .ui #nav a{flex-direction:column;justify-content:center;gap:2px;height:60px;font-size:13px;line-height:1.3}
+ .ui #nav a[aria-current]{background:var(--bg);color:var(--blue);font-weight:700;margin-top:-1px;height:54px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
+ .ui #main{padding:14px var(--gut) calc(var(--navh) + 24px);padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
+ .ui{scroll-padding-bottom:calc(var(--navh) + 72px)}
+ /* 一題一題作答時專心寫：頁首和選單收起來 */
+ .ui[data-view=run]{--navh:0px}.ui[data-view=run] :is(.top .wrap>h1,.look,#nav){display:none}.ui[data-view=run] .top .wrap{min-height:0;padding:env(safe-area-inset-top) 0 0}
+ .ui[data-view=run] #main{padding-top:0}.ui[data-view=run] #main>.runner.col{padding-block:20px}
+}
+@media(min-width:700px){
+ .ui{--rail:calc(92px + env(safe-area-inset-left));--gut:clamp(20px,3vw,44px)}
+ .ui body{padding-left:var(--rail)}
+ .ui .top{position:fixed;z-index:20;inset:0 auto 0 0;width:var(--rail);overflow:hidden auto;scrollbar-width:none;padding-left:env(safe-area-inset-left)}
+ .ui .top .wrap{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:18px;min-height:100%;max-width:none;margin:0;padding:20px 0 16px}
+ .ui .top h1{font-size:17px;line-height:1.35;letter-spacing:0;text-align:center;width:4.2em;margin:0 auto}
+ .ui #nav{display:grid;gap:6px;width:auto;margin:0;padding-left:8px;color:var(--oncover2)}
+ .ui #nav a{flex-direction:column;gap:3px;padding:10px 8px 9px 0;font-size:13px;line-height:1.3;border-radius:12px 0 0 12px}
+ .ui #nav a:hover{background:rgb(255 255 255/.1);color:var(--oncover)}
+ .ui #nav a[aria-current]{background:var(--bg);color:var(--blue);font-weight:700}
+ .look{flex-direction:column;width:max-content;margin:auto auto 0}
+ .ui #main{padding:26px var(--gut) 72px;padding-right:max(var(--gut),env(safe-area-inset-right))}
+ /* 裝訂線 */
+ .ui body::before{content:"";position:fixed;z-index:0;left:calc(var(--rail) + 9px);top:0;bottom:0;width:1px;background:var(--mar);opacity:.6}
+ .ui.ui #main>.col,.ui.ui #main .runner{max-width:800px}
+}
+@media(min-width:1360px){
+ .ui{--rail:212px}
+ .ui main{max-width:calc(1180px + 2*var(--gut));margin-inline:auto}
+ .ui .top .wrap{padding:26px 0 20px;gap:26px}
+ .ui .top h1{width:auto;font-size:21px;white-space:nowrap;padding:0 18px;text-align:left}
+ .ui #nav{padding-left:14px}.ui #nav a{flex-direction:row;gap:12px;padding:12px 12px 12px 14px;font-size:16px}
+ .look{flex-direction:row;margin-inline:14px;width:auto}.look label{flex:1;width:auto;height:50px;align-content:center;gap:1px}.look span{display:block;font-size:12px;line-height:1.2}
+}
+/* ═══ 4 選題首頁 ═══ */
+.ui.idle #main .runner:has(.pickr[open])>.note:not(.more){display:none} /* 「先選試卷或單元」：下面已經直接打開了 */
+.ui #main .pickr>summary{min-height:48px;font-size:16px}.ui #main .panel{padding:4px 14px 14px}
+.ui #main .wayrow{max-width:520px}
+/* 年份的格子：手指好按 */
+.ui #main :is(.pc,.ph){min-height:38px}.ui #main .pc{border-radius:8px}.ui #main .pys button{min-height:42px}.ui #main .pc:hover{border-color:var(--blue)}
+@media(min-width:361px){.ui #main :is(.pmx,.pse,.pyc){gap:5px}}.ui #main .done{min-height:42px}
+@media(min-width:1060px){
+ .ui[data-view=start] #main>.col,.ui[data-view=start] #main .runner{max-width:1180px}
+ .ui[data-view=start] #main .picks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+ .ui[data-view=start] #main .pickr[open]{grid-column:auto;border-color:var(--line)}
+ .ui[data-view=start] #main .panel{max-height:none}.ui[data-view=start] #main .read{max-width:800px}
+}
+
+/* ═══ 5 考卷 ═══ */
+.ui #main .read{padding:10px 12px 14px;margin-bottom:12px;scroll-margin-top:12px}
+.ui #main .head{padding:6px;margin-bottom:12px}.ui #main .head .no{min-width:32px;height:32px}.ui #main .favb{min-height:40px}
+.ui #main .q{font-size:17px;line-height:1.8}
+.ui #main .opts{gap:8px;margin-top:12px}.ui #main button.opt{min-height:48px;padding:4px 10px}
+.ui #main .peek{margin-top:12px}.ui #main .peek button{min-height:44px}
+.ui #main .gbar{bottom:var(--navh);margin:8px 0 0;padding:8px 10px 8px 14px;box-shadow:var(--lift);border-width:1px;border-color:var(--line);border-radius:12px 12px 0 0;gap:8px}
+.ui #main .gbar .btn{min-height:46px}.ocb{display:inline-flex;align-items:center;gap:6px;padding-inline:12px 14px}
+.ui #main .key{margin-top:4px}
+@media(max-width:699px){
+ .ui #main .rtool .chip{min-height:44px}.ui #main .rtool.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ /* 底部的評分列貼著主選單，左右滿版 */
+ .ui #main .gbar{bottom:var(--navh);margin:8px calc(var(--gut) * -1) 0;border-radius:0;border-width:1px 0 0;padding:8px var(--gut);box-shadow:none;background:var(--card)}
+ .ui #main .gbar.ask .ocb{display:none}
+ .ui #main .gbar .ocb{order:3}.ui #main .gbar .btn.pri{order:4;padding-inline:14px}
+}
+@media(min-width:700px){
+ .ui #main .read{padding:18px 22px 20px;margin-bottom:16px}
+ .ui #main .peek button{flex:0 0 auto;min-width:104px}
+ .ui[data-view=list]{scroll-padding-bottom:96px}
+ .ui #main .runner.col>.rtool{display:flex;flex-wrap:wrap}.ui #main .rtool .chip{min-height:44px;padding-inline:18px}
+}
+@media(min-width:900px){
+ .ui #main .runner.col{grid-template-columns:minmax(0,1fr) auto}.ui #main .runner.col>*{grid-column:1/-1}
+ .ui #main .runner.col>.picks:not(:has(>[open])){grid-column:1}.ui #main .pickr:not([open]){max-width:320px;width:100%}.ui #main .runner.col>.picks:not(:has(>[open]))+.rtool{grid-column:2}
+}
+
+/* ═══ 6 答案卡 ═══ */
+.or{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px;align-items:center;padding:2px 0}
+.or>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.or .n{border:0;border-radius:7px;background:none;min-height:28px;padding:0;font-weight:700;font-variant-numeric:tabular-nums}
+.oc{display:grid;place-items:center;width:100%;height:26px;padding:0;border:1.5px solid var(--tl);border-radius:8px;background:var(--tb);color:var(--tc);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.or.cur .n{background:var(--blue2);color:var(--blue)}
+.oc.on{background:var(--tf);border-color:var(--tf);color:#fff}.oc.ok{background:var(--okf);border-color:var(--okf);color:#fff}.oc.no{background:var(--nob);border-color:var(--no);color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}.oc.miss{background:var(--card);border:1.5px dashed var(--ok);color:var(--ok)}
+.or .f{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:28px;width:100%;padding:0;border:0;background:none;text-align:left;font-size:13px;color:var(--sub)}
+.or .f>span{display:grid;place-items:center;min-width:26px;height:26px;border:1.5px solid var(--tl);border-radius:6px;background:var(--tb);color:var(--tc);font-size:15px;font-weight:700}
+.or .f.ok>span{background:var(--okb);border-color:var(--ok);color:var(--ok)}.or .f.no>span{background:var(--nob);border-color:var(--no);color:var(--no)}
+.os{font-weight:700;font-size:14px;padding:12px 0 2px}.ot{font-size:13px;color:var(--sub);padding:8px 0 2px 38px;line-height:1.3}.ot:first-child,.os:first-child{padding-top:0}
+@media(hover:hover){.or .n:hover,.or .f:hover{background:var(--soft)}button.oc:hover{border-color:var(--tc)}}
+@media(min-width:1060px){
+ .ui[data-view=list] #main>.col,.ui[data-view=list] #main>.col>.col{max-width:1150px}
+ .ui #main>.col>.col.two{grid-template-columns:minmax(0,1fr) 276px;gap:14px 32px}
+ .ui #main>.col>.col.two>.wayrow{grid-column:1}
+ .ui #main .omr{grid-column:2;grid-row:1/3;position:sticky;top:20px;align-self:start;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;max-height:calc(100vh - 40px);padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+ .omr .obox{overflow:auto;overscroll-behavior:contain;margin-inline:-8px;padding-inline:8px;scrollbar-width:thin}
+ .ui #main .omr .gbar{position:static;display:grid;gap:8px;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}.omr .gbar .sp{display:none}.omr .gbar .btn{width:100%}
+ .omr .gbar:not([hidden])+.oh{display:none}
+ /* 題號已經在答案卡上 */
+ .ui #main :is(.two .jumps,.cc){display:none}
+}
+@media(max-width:1059px){.omr{display:none}}
+@media(pointer:coarse){.oc{height:36px;border-radius:10px}.or .n,.or .f{min-height:38px}.or .f>span{height:34px;min-width:32px}}
+/* 小螢幕：從底部拉出來 */
+.bsheet{position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:84vh;max-height:84dvh;margin:0 auto;padding:0;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);box-shadow:var(--lift);flex-direction:column;overflow:hidden}
+.bsheet[open]{display:flex;animation:up .22s var(--e,ease-out)}.bsheet::backdrop{background:rgb(20 18 12/.5)}
+@keyframes up{from{transform:translateY(28px);opacity:0}}
+.bsheet header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 8px 6px 18px}.bsheet h2{font-size:18px}
+.xb{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--sub)}
+.bsheet .obox{overflow:auto;overscroll-behavior:contain;padding:4px 18px calc(20px + env(safe-area-inset-bottom))}
+.bsheet .or{grid-template-columns:42px minmax(0,1fr);padding:4px 0}.bsheet .oc{height:40px;font-size:17px}.bsheet .or .n{min-height:44px;font-size:17px}.bsheet .or .f{min-height:44px;font-size:15px}.bsheet .ot{padding-left:48px}
+.lock{overflow:hidden}
+
+/* ═══ 7 一題一題 ═══ */
+.ui #main .runbar{z-index:5;border:0;padding-block:10px;margin-bottom:12px;gap:8px 12px}.ui #main .runbar>b{font-size:17px}.ui #main .runbar .btn{min-height:44px}
+.steps{display:flex;gap:3px;flex:1 0 100%;height:6px}.steps i{flex:1;border-radius:3px;background:var(--track)}.steps .cur{background:var(--amber)}.steps .ok{background:var(--okf)}.steps .no{background:var(--nof)}
+.ui #main .runner>.q{padding:14px 16px 18px}
+.ui #main .runner>.acts{gap:10px;padding-block:14px}.ui #main .runner>.acts .btn{min-height:48px;padding-inline:20px}
+.ui #main .runner .sk{padding:16px}.ui #main .skb button{min-height:50px}
+.keyh{display:none}kbd{font:500 12px/1 "Noto Sans TC",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--card)}
+@media(hover:hover) and (min-width:700px){.keyh{display:block}}
+@media(max-width:699px){
+ .ui #main .runbar{margin-inline:calc(var(--gut) * -1);padding:10px var(--gut);background:var(--cover);color:var(--oncover)}.ui #main .runbar .btn{background:none;color:inherit;border-color:rgb(255 255 255/.45)}.ui #main .runbar .steps i:not([class]),.ui #main .runbar .steps i[class=""]{background:rgb(255 255 255/.25)}
+ /* 主要按鈕固定在拇指按得到的地方 */
+ .ui #main .runner>.acts{position:sticky;z-index:5;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:12px calc(var(--gut) * -1) 0;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+ .ui #main .runner>.acts .btn{flex:1;padding-inline:8px;white-space:nowrap}.ui #main .runner>.acts .pri{flex:1.6}.ui #main .runner>.acts .b{flex:1 0 100%}
+ .ui[data-view=run] #main{padding-bottom:0;min-height:100vh;min-height:100dvh;display:grid}.ui[data-view=run] #main>.runner{display:flex;flex-direction:column;width:100%}.ui[data-view=run] #main .runner>.acts{margin-top:auto}.ui[data-view=run] #main .runner:not(.col)>:nth-last-child(1 of :not(.acts,.keyh)){margin-bottom:12px}
+}
+@media(min-width:700px){.ui #main .runner>.q{padding:20px 24px 24px}.ui #main .runbar{background:var(--bg)}}
+/* 寬螢幕檢討：題目在左、詳解在右，不用上下捲 */
+@media(min-width:1060px){
+ .ui.ui #main .runner.rv{max-width:1180px}
+ .ui #main .rv>.q{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);grid-auto-rows:min-content;gap:0 40px;align-items:start}
+ .ui #main .rv>.q>*{grid-column:1}.ui #main .rv>.q>.sol{grid-column:2;grid-row:1/30;margin:0;padding:4px 0 4px 32px;border-top:0;border-left:1px solid var(--line)}
+}
+
+/* ═══ 8 其他分頁 ═══ */
+.ui #main .item{min-height:64px;padding:10px 12px;gap:14px}.ui #main .rev>summary{padding-block:8px}.ui #main .acts{align-items:center}.ui #main .lvs button{padding:14px 16px;gap:8px}
+.ui #main .utabs button{min-height:46px;font-size:16px}.ui #main .pl-rg button{min-height:38px}.ui #main .pl-table td small{color:inherit}
+@media(min-width:1060px){
+ .ui:is([data-view=wrong],[data-view=prog],[data-view=freq],[data-view=lv]) #main>.col{max-width:1180px}
+ .ui #main .lvs{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+ /* 錯題本：單元在左邊，題目在右邊 */
+ @supports selector(:has(a)){
+ .ui[data-view=wrong] #main>.col>.col:has(>.list){grid-template-columns:230px minmax(0,1fr);gap:16px 32px}
+ .ui[data-view=wrong] #main>.col>.col:has(>.list)>.utabs{grid-column:1/-1}
+ .ui[data-view=wrong] #main>.col>.col:has(>.list)>div:has(>.seg){grid-column:1;grid-row:2/4}.ui[data-view=wrong] #main>.col>.col:has(>.list)>:is(.row,.list){grid-column:2}
+ .ui[data-view=wrong] #main .seg{display:grid;gap:4px}.ui[data-view=wrong] #main .seg .chip{display:flex;justify-content:space-between;align-items:center;min-height:42px;border-color:transparent;background:none}.ui[data-view=wrong] #main .seg .chip:hover{background:var(--soft)}.ui[data-view=wrong] #main .seg .chip[aria-pressed=true]{background:var(--fill)}
+ }
+ /* 考點統計：章節在左邊，常考觀念在右邊 */
+ .ui[data-view=freq] #main .pl-root{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 24px}.ui[data-view=freq] #main .pl-root>*{grid-column:1/-1}.ui[data-view=freq] #main .pl-root>.pl-box:not(details,.pl-detail){grid-column:1}.ui[data-view=freq] #main .pl-root>.pl-detail{grid-column:2;align-self:start}
+}
+
+/* ═══ 小螢幕的調整：放在各頁後面，才蓋得過前面的大小 ═══ */
+/* 很小的手機、放大顯示的手機 */
+@media(max-width:360px){.ui #main .pickr .panel{padding-inline:10px}.ui .top h1{font-size:17px}.ui .top .wrap{gap:6px;padding-left:12px}.look label{width:40px}.ui #main .utabs{gap:12px}.ui #main .utabs button{font-size:15px}.ui #main .gbar{gap:6px}.ui #main .gbar b{font-size:14px}.ui #main .gbar .btn{padding-inline:10px}.gbar .ocb .i{display:none}}
+/* 又窄又矮（小手機橫放、筆電放大到 200%）：選單回到最上面跟著捲走，底部只留評分列 */
+@media(max-width:699px) and (max-height:430px) and (orientation:landscape){
+ .ui{--navh:0px}.ui .top .wrap{flex-wrap:wrap;gap:0 12px;padding-bottom:0}
+ .ui #nav{position:static;order:3;flex:1 0 100%;margin:0 -8px 0 -16px;border:0}.ui #nav a{flex-direction:row;gap:6px;height:44px}.ui #nav a .i{width:18px;height:18px}
+ .ui #nav a[aria-current]{height:44px;margin:0;border:0;border-radius:12px 12px 0 0}
+ .ui #main .gbar{padding-block:4px}.ui #main .gbar .btn{min-height:40px}
+ .ui #main .runbar{position:static;padding-block:6px}.ui #main .runner>.acts{padding-block:5px}.ui #main .runner>.acts .btn{min-height:42px}
+}
+/* 手機橫放：高度很小，選單縮緊 */
+@media(min-width:700px) and (max-height:560px){.ui .top h1{display:none}.ui .top .wrap{padding:8px 0;gap:8px}.ui #nav{gap:2px}.ui #nav a{padding:6px 8px 5px 0}.look label{height:36px}.look .i{width:18px;height:18px}.ui #main{padding-top:14px}}
+
+/* ═══ 9 投影 ═══
+   投影有自己的藍白配色和一整套畫圖工具。深色時整塊反相再把色相轉回來：題目、筆跡、工具一起變，紅筆還是紅的 */
+.pj{color-scheme:light}
+.ui[data-theme=dark] .pj{filter:invert(.92) hue-rotate(180deg)}
+/* 螢光筆是半透明的，直接反相會把畫過的字變暗：筆跡改用相乘疊上去，反相後字還是亮的 */
+.ui[data-theme=dark] .pj :is(#ink,#ink0){mix-blend-mode:multiply}
+.ui .pj .pj-side{display:flex;justify-content:flex-end}@media(max-width:1100px){.ui .pj .pj-side{display:none}}
+/* 有瀏海的手機橫放：整塊讓開，題目才不會被遮住 */
+.ui .pj{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.ui .pj .pj-ex{padding-inline:max(clamp(10px,2vw,30px),env(safe-area-inset-left)) max(clamp(10px,2vw,30px),env(safe-area-inset-right))}.ui .pj .pj-pop.list{left:max(8px,env(safe-area-inset-left))}
+
+/* 寫過字的題目：照當時的版面等比例放大縮小（ui.js 的 pjFix）。--q 是當時的 1px 現在多大；--c 給固定不變的留白用（畫圖選單停在旁邊時，原本只縮小題目的字，不縮留白）；半頁白板時照原本的排 */
+.pj.frz{--q:calc(var(--wz)*var(--pjz,1)*1px);--c:calc(var(--q)/var(--wd,1))}
+.frz #tv:not(.hb) .pj-stage{padding:calc(var(--wt)*var(--wz)*1px) calc(var(--wl)*var(--q)) 40px}
+.frz #tv:not(.hb) .pj-q{font-size:calc(var(--wf)*var(--q));width:calc(var(--wc)*var(--q))}
+.frz #tv:not(.hb) .pj-main{gap:calc(6*var(--c)) calc(32*var(--c))}.frz #tv:not(.hb) .pj-main:not(:has(>.pj-f)){row-gap:0}.frz #tv:not(.hb) .pj-main.side{row-gap:calc(2*var(--c));grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "f" "b"}
+.frz.fz2 #tv:not(.hb) .pj-main.side{grid-template-columns:minmax(0,11fr) minmax(0,9fr);grid-template-areas:"a f" "b f";grid-template-rows:auto 1fr}
+.frz #tv:not(.hb) .opts{grid-auto-rows:1fr}.frz.fzn #tv:not(.hb) .opts{grid-auto-rows:auto}
+.frz #tv:not(.hb) .opt{padding-inline:calc(8*var(--c))}.frz #tv:not(.hb) .pj-grp{padding:calc(8*var(--c)) calc(14*var(--c));margin-bottom:calc(12*var(--c))}.frz #tv:not(.hb) .pj-grph{font-size:calc(16*var(--c));gap:calc(10*var(--c))}.frz #tv:not(.hb) .pj-grph .pj-btn{min-height:calc(36*var(--c));padding:calc(2*var(--c)) calc(9*var(--c));font-size:calc(14*var(--c))}
+.frz #tv:not(.hb) .fill{margin-top:calc(14*var(--c));padding:calc(14*var(--c));gap:calc(10*var(--c))}.frz #tv:not(.hb) .tapf{padding:calc(2*var(--c)) calc(10*var(--c));gap:calc(4*var(--c))}.frz #tv:not(.hb) .tapf small{font-size:max(calc(16*var(--c)),.5em)}.frz #tv:not(.hb) .pj-box{margin-top:calc(14*var(--c));padding:calc(8*var(--c)) calc(14*var(--c))}
+.frz #tv:not(.hb) .pj-solw{margin-top:calc(14*var(--c));column-gap:calc(32*var(--c));grid-template-columns:minmax(0,1fr)}.frz.fzw #tv:not(.hb) .pj-solw:has(.pj-solfig){grid-template-columns:minmax(0,11fr) minmax(0,9fr)}.frz:not(.fzw) #tv .pj-solw .pj-solfig{position:static}.frz #tv:not(.hb) .pj-solfig{margin-top:calc(14*var(--c))}.frz #tv:not(.hb) .pj-steps{padding-top:calc(8*var(--c))}.frz #tv:not(.hb) .pj-steps li{padding-left:calc(4*var(--c))}
+.frz #tv:not(.hb) .pj-cmp{grid-template-columns:minmax(0,1fr);gap:calc(16*var(--c));margin-top:calc(18*var(--c))}.frz.fzw #tv:not(.hb) .pj-cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.frz #tv:not(.hb) .pj-cmp>section{padding:calc(8*var(--c)) calc(14*var(--c))}
+
+/* ═══ 10 列印 ═══ */
+.ptitle{display:none}
+@media(prefers-reduced-motion:reduce){.bsheet[open],.load i{animation:none}}
+@media print{
+ .ui body{padding:0;background:#fff}.ui body::before,.ui :is(.top,#toast,.wayrow,.picks,.rtool,.omr,.gbar,.peek,.favs,.runbar,.acts,.keyh,.key,.jumps,.sk,.tapf small,.more){display:none!important}
+ .ui .ptitle{display:block;font-size:18px;font-weight:700;margin-bottom:12px}
+ .ui .pl-bar{min-height:34px}.ui .pl-box{break-inside:avoid}.ui #main :focus-visible{outline:none!important;box-shadow:none!important}
+ .ui #main{padding:0}.ui.ui #main>.col,.ui.ui #main .runner{max-width:none}.ui:is([data-view=list],[data-view=run]) #main :is(.col,.runner){display:block}.ui #main :is(.read,.q){border:0;padding:0 0 14px;background:none}.ui #main .read{break-inside:avoid}.ui #main button.opt{border-color:transparent;min-height:0}
+}
+@media(forced-colors:active){.ui #nav a[aria-current],.look .on,.oc.on,.ui #main :is([aria-pressed=true],[aria-checked=true],.bub.on,.or.cur .n){outline:2px solid Highlight}.ui #main :is(.bar i,.bar i b,.lvb i,.steps i){forced-color-adjust:none}}
