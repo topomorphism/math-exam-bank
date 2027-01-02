@@ -404,6 +404,10 @@ html #tv.qb.qb .tvf.tvf button:disabled{opacity:.35;border-style:solid;border-co
 html #tv.qb.qb .tvf.tvf button svg{width:20px;height:20px;flex:none}
 html #tv.qb.qb .tvf.tvf button.tpi svg{width:26px;height:26px}
 html #tv.qb.qb .tvf.tvf button.tpi[aria-pressed="true"] svg{background:#fff;border-radius:7px}
+html #tv.qb.qb .tvf.tvf .pn6{display:grid;grid-template-columns:repeat(3,58px);grid-auto-rows:17px;gap:2px 3px;flex:none} /* 六支筆：佔原本四支的位置，每格高度減半 */
+html #tv.qb.qb .tvf.tvf .pn6 button.tpi{min-width:0;min-height:0;height:17px;padding:0;border-radius:5px}
+html #tv.qb.qb .tvf.tvf .pn6 button.tpi svg,html #tv.qb.qb .tvf.tvf .pn6 button.tpi[aria-pressed="true"] svg{width:44px;height:14px;background:none;border-radius:0}
+html #tv.qb.qb .tvf.tvf .pn6 button.tpi[aria-pressed="true"]{background:#d5dffb;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 html #tv.qb.qb .tvf.tvf .tvbk>span{padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 html #tv.qb.qb .tvf.tvf .tvbk>s{display:none}
 #tv.qb.bd>.pj-bar{gap:8px}html #tv.qb.qb.bd .tvf.tvf{gap:8px}html #tv.qb.qb.bd .tvf.tvf button{padding-inline:8px}
@@ -518,19 +522,26 @@ const tpS = d => `<svg viewBox="0 0 24 24" fill="none" stroke="#15202b" stroke-w
 function tbPen() {
   const lv = (A, v) => { try { return lvOf(A, v); } catch (e) { return 4; } };
   if (ISET.pm === 'las') { const c = IC[ISET.lc]; return tpS(`<circle cx="7" cy="17" r="3" fill="${c}" stroke="none"/><path d="M7 10.500v1.300M7 22.200v1.300M.8 17h1.300M12 17h1.300M2.600 12.600l.9.9M11.400 21.400l-.9-.9M2.600 21.400l.9-.9" stroke="${c}" stroke-width="1.300"/><path d="M11 13L20.500 3.500" stroke-width="3.400"/>`); }
-  const h = ISET.pm === 'hi', c = h ? `rgb(${IHC[ISET.hc]})` : IC[ISET.pnc], t = 1.1 + (lv(h ? HWN : SWN, h ? ISET.hsw : ISET.sw) - 1) * 0.42, y = ((h ? 22 : 22.4) - t / 2).toFixed(2), l = `<path d="M4 ${y}H20" stroke="${c}" stroke-width="${t.toFixed(2)}"${h ? ' stroke-opacity=".5"' : ''}/>`;
+  const h = ISET.pm === 'hi', c = h ? `rgb(${IHC[ISET.hc]})` : IC[ISET.pnc], t = 1.1 + (lv(h ? HW10 : SW10, h ? ISET.hsw : ISET.sw) - 1) * 0.3, y = ((h ? 22 : 22.4) - t / 2).toFixed(2), l = `<path d="M4 ${y}H20" stroke="${c}" stroke-width="${t.toFixed(2)}"${h ? ' stroke-opacity=".5"' : ''}/>`;
   return tpS(h ? l + `<path d="M14.500 2l5 5-6.200 6.200-5-5z" fill="#fff"/><path d="M8.300 8.200l5 5-2.500 1.500H6.800V10.700z" fill="${c}" stroke="${c}" stroke-width="1"/>` : `<path d="M15.300 1.800l4.400 4.400L10 15.900H5.600v-4.400z" fill="#fff"/><path d="M5.600 11.500v4.400H10z" fill="${c}" stroke="${c}" stroke-width="1"/><path d="M13 4.100l4.400 4.400"/>` + l);
 }
 const TBERA = tpS('<g transform="translate(-1.300 -2.200) scale(.9)"><path d="M9.200 20.500l-5-5a1.600 1.600 0 0 1 0-2.300l8.900-8.900a1.600 1.600 0 0 1 2.300 0l5 5a1.600 1.600 0 0 1 0 2.300l-8.900 8.900z"/><path d="M4.200 13.200a1.600 1.600 0 0 0 0 2.300l5 5h2.300l4.300-4.300-7.300-7.300z" fill="#15202b" fill-opacity=".22" stroke="none"/><path d="M8.500 8.900l7.300 7.300"/></g><circle cx="20.12" cy="20.12" r="2.88" fill="#fff" stroke-width="1.500"/>');
-/* 工具列有四支筆，各自記住種類、顏色、粗細、線條；每次開始投影都回到黑、紅、藍、綠（調色盤的前四色），橡皮擦回到整筆擦除（粗細沿用） */
+/* 工具列有六支筆（上排黑、紅、藍，下排綠、橙、黃色螢光筆），各自記住種類、顏色、粗細、線條；每次開始投影都回到這六支，橡皮擦回到整筆擦除（粗細沿用） */
 const PENF = ['pm', 'pnc', 'sw', 'pd', 'hc', 'hsw', 'lc'], penOf = () => Object.fromEntries(PENF.map(k => [k, ISET[k]]));
 function penKeep() { if (ISET.pens) ISET.pens[ISET.pk] = penOf(); }
-function penReset() { const old = ISET.pens || []; ISET.erm = 1; ISET.pens = PAL.c.D.slice(0, 4).map((c, j) => ({ ...penOf(), sw: (old[j] || ISET).sw, pm: 'pen', pnc: c, pd: 0 })); ISET.pk = 0; Object.assign(ISET, ISET.pens[0]); isetSave(); }
+function penReset() {
+  if (!ISET.v10) { ISET.v10 = 1; ISET.pens = null; ISET.sw = SW10[4]; ISET.hsw = ISET.ersw = HW10[4]; } const old = ISET.pens || [], o = penOf(), m = j => ({ ...o, sw: (old[j] || o).sw, hsw: (old[j] || o).hsw, pd: 0 }); ISET.erm = 1;
+  ISET.pens = [...PAL.c.D.slice(0, 5).map((c, j) => ({ ...m(j), pm: 'pen', pnc: c })), { ...m(5), pm: 'hi', hc: PAL.hc.D[0] }]; ISET.pk = 0; Object.assign(ISET, ISET.pens[0]); isetSave();
+}
+function penGo(k) { if (ISET.pm !== k) { const j = ISET.pens.findIndex(q => q.pm === k); if (j >= 0) penPick(j); } toolTap(k); } // 快速鍵 P、H：換到那一種筆
 function penPick(j) { if (j === ISET.pk) return; penKeep(); ISET.pk = j; Object.assign(ISET, ISET.pens[j]); isetSave(); if (H) H.tap = null; }
-function penIcon(q) { const o = penOf(); Object.assign(ISET, q); try { return tbPen(); } finally { Object.assign(ISET, o); } }
+function penIcon(q) { // 橫放的筆：左邊是筆跡（顏色、粗細照實際設定），右邊是筆身
+  const hi = q.pm === 'hi', las = q.pm === 'las', c = hi ? `rgb(${IHC[q.hc]})` : IC[las ? q.lc : q.pnc], t = las ? 0 : hi ? 3.4 + (lvOf(HW10, q.hsw) - 1) * 0.5 : 1 + (lvOf(SW10, q.sw) - 1) * 0.3, d = ['', '5 3', '0 3.5', '5 3 0 3'][q.pd || 0];
+  return `<svg viewBox="0 0 44 14" fill="none" stroke="#15202b" stroke-width="1.100" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${las ? `<circle cx="9" cy="7" r="3" fill="${c}" stroke="none"/>` : `<path d="M${hi ? 4 : 3} 7H${hi ? 15 : 14}" stroke="${c}" stroke-width="${t.toFixed(2)}"${hi ? ' stroke-linecap="butt"' : d ? ` stroke-dasharray="${d}"` : ''}/>`}${hi ? `<path d="M17 4.500v5l5 1.700V2.800z" fill="${c}"/><path d="M22 2h19v10H22z" fill="${c}"/><path d="M27 2v10"/>` : `<path d="M16 7l6-3.600v7.200z" fill="#fff"/><path d="M16 7l2.600-1.600v3.200z" fill="${c}"/><path d="M22 3.400h19v7.200H22z" fill="${c}"/>`}</svg>`;
+}
 function tFoot() {
   penKeep(); const u = INK.u[tKey()], v = INK.r[tKey()], has = !!(INK.d[tKey()] || []).length || !!INK.pend, s = T.L.segs[T.i], b = (t, n, on, x = '') => `<button type="button" data-t="${t}"${on === undefined ? '' : ` aria-pressed="${on}"`}${x}>${n}</button>`, ic = (t, n, off) => b(t, `<svg viewBox="0 0 24 26" aria-hidden="true"><path d="${TIC[t]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`, undefined, ` class="tic" aria-label="${n}" title="${n}"${off ? ' disabled' : ''}`);
-  $('tv').querySelector('.tvf').innerHTML = `<span class="tvt">${TB.map(([k, n]) => k === 'pen' ? ISET.pens.map((q, j) => { const nm = q.pm === 'hi' ? '螢光筆' : q.pm === 'las' ? '雷射筆' : ['黑筆', '紅筆', '藍筆', '綠筆'][PAL.c.D.slice(0, 4).indexOf(q.pnc)] || ICN[q.pnc] + '筆'; return b('tool', penIcon(q), /^(pen|hi|las)$/.test(T.tool) && ISET.pk === j, ` data-k="pen" data-pn="${j}" class="tic tpi" title="${nm}" aria-label="${nm}"`); }).join('') : b('tool', k === 'era' ? TBERA : k === 'draw' && T.tool === 'draw' ? fnNm(ISET.sh) : n, T.tool === k, ` data-k="${k}"${k === 'era' ? ' class="tic tpi" title="橡皮擦" aria-label="橡皮擦"' : ''}`)).join('')}${ic('undo', '復原', !(has || (u && u.length)))}${ic('redo', '重做', !(v && v.length))}${ic('clr', '清整頁', !has)}</span>` +
+  $('tv').querySelector('.tvf').innerHTML = `<span class="tvt">${TB.map(([k, n]) => k === 'pen' ? '<span class="pn6" role="group" aria-label="筆">' + ISET.pens.map((q, j) => { const nm = q.pm === 'hi' ? '螢光筆' : q.pm === 'las' ? '雷射筆' : ['黑筆', '紅筆', '藍筆', '綠筆', '橙筆'][PAL.c.D.slice(0, 5).indexOf(q.pnc)] || ICN[q.pnc] + '筆'; return b('tool', penIcon(q), /^(pen|hi|las)$/.test(T.tool) && ISET.pk === j, ` data-k="pen" data-pn="${j}" class="tic tpi" title="${nm}" aria-label="${nm}"`); }).join('') + '</span>' : b('tool', k === 'era' ? TBERA : k === 'draw' && T.tool === 'draw' ? fnNm(ISET.sh) : n, T.tool === k, ` data-k="${k}"${k === 'era' ? ' class="tic tpi" title="橡皮擦" aria-label="橡皮擦"' : ''}`)).join('')}${ic('undo', '復原', !(has || (u && u.length)))}${ic('redo', '重做', !(v && v.length))}${ic('clr', '清整頁', !has)}</span>` +
     `<span class="tvt">${b('board', '白板', T.board)}${s.L && !T.board ? b('zoom', T.zoom ? '縮回' : '放大圖', T.zoom) : ''}<span class="tlv" role="group" aria-label="字級">${b('lv', 'A−', undefined, ' data-k="-1" aria-label="字縮小"')}<b>${T.lv}</b>${b('lv', 'A＋', undefined, ' data-k="1" aria-label="字放大"')}</span></span>` +
     `<span class="tvt nav">${b('prev', '←', undefined, ' aria-label="上一步"')}${b('next', '下一步')}</span>`;
   const H = $('tv').querySelector('.tvhint'), LS = INK.step && INK.step.q0, st = T.tool === 'draw' && (LS ? [0, ISET.sh === 'circ' ? '點圓上一點' : '點另一端'] : INK.step && INK.step.pt ? STEP[ISET.sh === 'mA' ? 'agp' : 'rgp'] : STEP[iSh()]), hx = T.tool === 'draw' && !T.pan && !INK.step && !INK.pend ? iHintX() : ['', ''], t = T.pan || T.tool !== 'draw' ? '' : INK.pend ? '點下一點或回起點' : st ? st[INK.step ? (INK.step.a ? INK.step.a.length : INK.step.pt ? INK.step.pt.length : 1) : 0] : hx[0]; H.hidden = !t && !hx[1]; H.innerHTML = t || hx[1] ? `<b>${fnNm(ISET.sh)}</b>${t}${hx[1]}${INK.pend && INK.pend.p.length >= 6 ? b('close', '完成') : INK.step ? b('stop', '取消') : ''}` : ''; if (!H.hidden) menuMath(H);
@@ -747,6 +758,8 @@ let IGC = new WeakMap(); const iGeo = o => { let g = IGC.get(o); if (!g) { g = I
 /* iText（數學字）在 name5.js */
 /* ---------- 樣式：線條、塗色、點的形狀；o.ls[部分] 蓋過整個圖的設定 ---------- */
 const SWN = [4, 9, 13, 18, 25, 32, 40, 49, 59, 70], HWN = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300], PSN = [9, 13, 17, 21, 26, 32, 39, 47, 56, 66], HZN = [14, 19, 24, 29, 34, 41, 49, 58, 68, 80]; // 大小 1～10
+/* 手寫的筆、螢光筆、橡皮擦：使用者 2027-01-02 指定，原本的第 6 級當最粗，重新分成 10 級，預設第 5 級。畫圖的線條仍用 SWN */
+const ten = A => A.map((_, i) => { const t = i * 5 / 9, k = Math.min(4, Math.floor(t)); return Math.round((A[k] + (A[k + 1] - A[k]) * (t - k)) * 100) / 100; }), SW10 = ten(SWN), HW10 = ten(HWN);
 let SIZX = 0; /* 1＝lvOf 回傳精確級數，也可以小於 1（siz18 用） */
 const lvTo = (A, n) => { if (n > 0 && n < 1) return A[0] * n; n = Math.max(1, Math.min(10, n)); const i = Math.min(8, Math.floor(n) - 1), t = n - 1 - i; return A[i] + (A[i + 1] - A[i]) * t; }, lvOf = (A, v) => { if (v <= A[0]) return SIZX ? v / A[0] : 1; for (let i = 0; i < 9; i++) if (v <= A[i + 1]) return Math.round((i + 1 + (v - A[i]) / (A[i + 1] - A[i])) * 100) / 100; return 10; }; // 大小可以是小數
 const iDash = (d, w) => (d === 3 ? [w * 2.4 + 34, w * 1.5 + 22, 0.01, w * 1.5 + 22] : d === 2 ? [0.01, w * 1.9 + 16] : d ? [w * 2.2 + 32, w * 1.6 + 30] : []);
@@ -4050,8 +4063,7 @@ onDoc.addEventListener('keydown', ev => { if (T && ev.key === 'Escape' && clipMo
 const clipF0 = tFoot; tFoot = function () { clipF0(); const r = $('tv') && $('tv').querySelector('.tvf [data-t="redo"]'); if (r) r.insertAdjacentHTML('afterend', `<button type="button" class="tic" data-clip="cut" aria-label="剪貼" title="剪貼" aria-pressed="${!!clipMode}">${cutI8(0)}</button>`); if (clipMode) clipMark(); };
 
 /* ---------- 橡皮擦：下方工具列的圓形大小、滑鼠移動時的圓 ---------- */
-if (lvOf(HWN, ISET.hsw) % 1) ISET.hsw = HWN[Math.round(lvOf(HWN, ISET.hsw)) - 1];
-function eraZ() { return (0.32 + 0.43 * (lvOf(HWN, ISET.ersw) - 1) / 9).toFixed(3); }
+function eraZ() { return (0.32 + 0.43 * (lvOf(HW10, ISET.ersw) - 1) / 9).toFixed(3); }
 const eraNib0 = nibCur; nibCur = function () { eraNib0(); const e = $('tv') && $('tv').querySelector('.tvf i.era'); if (e) e.style.setProperty('--z', eraZ() + 'rem'); if (INK && T && T.tool !== 'era') INK.hov = null; };
 const eraOpen0 = inkOpen; inkOpen = function (tid, d) {
   const I = eraOpen0(tid, d), c = $('ink'); if (c._era) return I; c._era = 1; let raf = 0;
@@ -5262,9 +5274,9 @@ function optShow(k) { // 只更新這條滑桿的數字，不重畫選項列
   const o = INK && INK.sel; if (!INK) return; const d = findD(k), e = $('tv').querySelector(`[data-rg="o:${k}"]`); if (!d || !e) return; if (document.activeElement !== e) e.value = d.g(); const b = e.parentNode.querySelector('b'); if (b) { b.textContent = optT(d); b.className = String(optT(d)).length > 6 ? "lg" : ""; } const q = d.eq && $('tv').querySelector('.ipe'); if (q) q.innerHTML = ifnHtml(ifnLb(o, iL()));
 }
 const ipDash = d => `<span class="ipg isg">${['實線', '虛線', '點線', '點虛線'].map((n, i) => ipB('dash', i, `<svg viewBox="0 0 32 8" aria-hidden="true"><path d="M3 4H29" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"${['', ' stroke-dasharray="6 5"', ' stroke-dasharray="0 5"', ' stroke-dasharray="7 5 0 5"'][i]}/></svg>`, (d || 0) === i, ` class="idl" aria-label="${n}" title="${n}"`)).join('')}</span>`;
-const RGA = { sw: SWN, dw: SWN, hsw: HWN, ersw: HWN };
+const RGA = { sw: SWN, dw: SWN, hsw: HWN, ersw: HWN }, RG10 = { sw: SW10, hsw: HW10, ersw: HW10 };
 function setD(k) { // 筆、畫圖、選到的圖共用的粗細和大小（1～10）；代號前面加 @
-  const o = INK.sel, on = T.pan === 'sel' && o && (k === 'sw' || k === 'hsw'), A = RGA[k], b = { y: 'n', k: '@' + k, n: { hz: '控制點大小', ps: '大小' }[k] || '粗細', lo: 1, hi: 10, st: 1, na: 1, lim: [1, 10], set: !on };
+  const o = INK.sel, on = T.pan === 'sel' && o && (k === 'sw' || k === 'hsw'), A = on && o.k !== 'p' && o.k !== 'h' ? RGA[k] : RG10[k] || RGA[k], b = { y: 'n', k: '@' + k, n: { hz: '控制點大小', ps: '大小' }[k] || '粗細', lo: 1, hi: 10, st: 1, na: 1, lim: [1, 10], set: !on };
   if (on) return { ...b, g: () => lvOf(A, o.sw || (o.k === 'h' ? IH : IW)[o.w] || 18), s: v => { o.sw = rd2(lvTo(A, v)); } }; return { ...b, g: () => (A ? lvOf(A, ISET[k]) : ISET[k]), s: v => { ISET[k] = A ? rd2(lvTo(A, v)) : v; if (k === 'dw' && INK.pend) INK.pend.sw = ISET.dw; isetSave(); nibCur(); } };
 }
 const findD = k => (k[0] === '@' ? setD(k.slice(1)) : curOpts().find(q => q.k === k && q.y === 'n') || pvFind(k)), ipRng = k => optH(INK.sel, setD(k));
@@ -8171,11 +8183,12 @@ const mulHas = {
 };
 const mulSel = () => (INK.ms || []).filter(o => !o.lk);
 const mulCom = k => { const M = mulSel(), S = M.filter(o => !/^(p|h|cp)$/.test(o.k)), B = S.length ? S : M; return B.length > 0 && B.every(mulHas[k]); };
-const mulVal = { c: o => o.c || 0, d: o => o.d || 0, sw: o => lvOf(o.k === 'h' ? HWN : SWN, o.sw || (o.k === 'h' ? IH : IW)[o.w] || 18), ps: o => o.ps || (o.k === 'pt' ? 5 : 4), fl: o => styFl(o) };
+const mulSw = o => (sizSkip('@mssw') ? (o.k === 'h' ? HW10 : SW10) : o.k === 'h' ? HWN : SWN); // 全部是手寫筆畫時用手寫的 10 級
+const mulVal = { c: o => o.c || 0, d: o => o.d || 0, sw: o => lvOf(mulSw(o), o.sw || (o.k === 'h' ? IH : IW)[o.w] || 18), ps: o => o.ps || (o.k === 'pt' ? 5 : 4), fl: o => styFl(o) };
 const mulCur = k => { const V = mulSel().filter(mulHas[k]).map(mulVal[k]); return V.length && V.every(v => v === V[0]) ? V[0] : undefined; };
 function mulPut(k, v) {
   mulSel().filter(mulHas[k]).forEach(o => {
-    if (k === 'c') o.c = v; else if (k === 'd') { if (v) o.d = v; else delete o.d; } else if (k === 'sw') o.sw = rd2(lvTo(o.k === 'h' ? HWN : SWN, v)); else if (k === 'ps') { o.ps = v; if (o.vd) o.vps = v; }
+    if (k === 'c') o.c = v; else if (k === 'd') { if (v) o.d = v; else delete o.d; } else if (k === 'sw') o.sw = rd2(lvTo(mulSw(o), v)); else if (k === 'ps') { o.ps = v; if (o.vd) o.vps = v; }
     else o.fl = v;
     if (k !== 'fl') styOver(o, k);
   });
@@ -15095,7 +15108,7 @@ window.DRAW = {
     if (T.board && !tHalf() && (k === ' ' || k === 'a')) { tBoard(false); return true; } // 空白鍵、A：先回到題目
     if (e.repeat && /^([phelgsvbd]|Escape)$/.test(k)) return true; // 按住不放不要連續切換
     if (k === 'h' && T.tool === 'hand') return false; // 「操作」時 H 是提示，拿著筆時是螢光筆
-    const m = { p: () => toolTap('pen'), h: () => toolTap('hi'), e: () => toolTap('era'), l: () => toolTap('las'), g: () => tTool('draw'), d: () => tTool('draw'), s: () => tTool('sel'), v: () => tTool('hand'), b: () => tBoard(!T.board), Delete: iDel, Backspace: iDel }[k]; if (m) { m(); return true; }
+    const m = { p: () => penGo('pen'), h: () => penGo('hi'), e: () => toolTap('era'), l: () => toolTap('las'), g: () => tTool('draw'), d: () => tTool('draw'), s: () => tTool('sel'), v: () => tTool('hand'), b: () => tBoard(!T.board), Delete: iDel, Backspace: iDel }[k]; if (m) { m(); return true; }
     if (k === 'Escape') { if (clipMode) { clipStop(); return true; } if (INK.pend || INK.step) { INK.pend = INK.step = null; inkPaint(); tFoot(); return true; } if (INK.sel || INK.ms || INK.gp) { tClr(); tPanel(); inkPaint(); return true; } if (T.pan) { T.pan = ''; tPanel(); return true; } if (ISET.dwo) { dwOpen(false); return true; } if (T.board) { tBoard(false); return true; } if (T.tool !== 'hand') { tTool('hand'); return true; } } return false;
   },
   unmount() { if (!H) return; if (INK) { leave(); inkSave(1); } try { KBD.close(); } catch (e) {} clearTimeout(H.idle); document.documentElement.style.fontSize = H.fs; INK = null; T = null; H = null; },
